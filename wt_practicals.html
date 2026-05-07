@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Best of Luck - WT Practicals</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text2: #8b949e;
+      --accent: #58a6ff;
+      --copy-bg: #238636;
+      --copy-hover: #2ea043;
+      --copied: #1f6feb;
+      --code-bg: #010409;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      min-height: 100vh;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body.light {
+      --bg: #ffffff;
+      --surface: #f6f8fa;
+      --border: #d0d7de;
+      --text: #24292f;
+      --text2: #57606a;
+      --accent: #0969da;
+      --copy-bg: #1a7f37;
+      --copy-hover: #2da44e;
+      --copied: #0969da;
+      --code-bg: #161b22;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .header h1 {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .theme-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: background 0.2s;
+    }
+
+    .theme-btn:hover { background: var(--border); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover { border-color: var(--accent); }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .copy-btn {
+      background: var(--copy-bg);
+      border: none;
+      color: #ffffff;
+      padding: 5px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .copy-btn:hover { background: var(--copy-hover); }
+    .copy-btn.copied { background: var(--copied); }
+
+    .code-wrap {
+      overflow: auto;
+      background: var(--code-bg);
+      border-radius: 6px;
+      padding: 10px;
+      max-height: 260px;
+    }
+
+    .code-wrap::-webkit-scrollbar { width: 4px; height: 4px; }
+    .code-wrap::-webkit-scrollbar-track { background: transparent; }
+    .code-wrap::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    pre {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #c9d1d9;
+      white-space: pre;
+    }
+
+    .kw { color: #ff7b72; font-weight: 600; }
+    .ty { color: #ffa657; }
+    .st { color: #a5d6ff; }
+    .cm { color: #8b949e; font-style: italic; }
+    .nm { color: #79c0ff; }
+    .tg { color: #7ee787; }
+    .ph { color: #d2a8ff; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>&#127381; Best of Luck — WT Practicals</h1>
+    <button class="theme-btn" id="themeBtn">&#9728; Light Mode</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <script>
+    var programs = [
+      {
+        title: "Practical No : 1 — Personal Details",
+        code: [
+          '<!DOCTYPE html>',
+          '<html>',
+          '<head>',
+          '    <title>My Personal Details</title>',
+          '</head>',
+          '<body>',
+          '',
+          '    <h1><u>Personal Details</u></h1>',
+          '',
+          '    <p><b>Name:</b> Samarth Keskar</p>',
+          '    <p><strong>Age:</strong> 20</p>',
+          '    <p><i>Course:</i> Computer Science</p>',
+          '    <p><em>University:</em> SPPU University</p>',
+          '    <p><u>Email:</u> sam@example.com</p>',
+          '',
+          '    <h2><b>About Me</b></h2>',
+          '    <p>',
+          '        I am a <strong>hardworking</strong> and <em>dedicated</em> student',
+          '        who loves <i>programming</i> and <u>web development</u>.',
+          '    </p>',
+          '',
+          '</body>',
+          '</html>'
+        ].join('\n')
+      },
+      {
+        title: "Practical No : 2 — Image, Link & Nested Table",
+        code: [
+          '<!DOCTYPE html>',
+          '<html>',
+          '<head>',
+          '    <title>Image, Hyperlink and Nested Table</title>',
+          '</head>',
+          '<body>',
+          '',
+          '    <h1>Student Information</h1>',
+          '',
+          '    <img src="https://via.placeholder.com/200"',
+          '         alt="Sample Image" width="200" height="200">',
+          '',
+          '    <br><br>',
+          '',
+          '    <a href="https://www.google.com" target="_blank">Visit Google</a>',
+          '',
+          '    <br><br>',
+          '',
+          '    <table border="1" cellpadding="10">',
+          '        <tr>',
+          '            <th>Name</th>',
+          '            <th>Details</th>',
+          '        </tr>',
+          '        <tr>',
+          '            <td>John</td>',
+          '            <td>',
+          '                <table border="1" cellpadding="5">',
+          '                    <tr>',
+          '                        <th>Subject</th>',
+          '                        <th>Marks</th>',
+          '                    </tr>',
+          '                    <tr><td>HTML</td><td>85</td></tr>',
+          '                    <tr><td>CSS</td><td>90</td></tr>',
+          '                </table>',
+          '            </td>',
+          '        </tr>',
+          '    </table>',
+          '',
+          '</body>',
+          '</html>'
+        ].join('\n')
+      },
+      {
+        title: "Practical No : 3 — Registration Form",
+        code: [
+          '<!DOCTYPE html>',
+          '<html>',
+          '<head>',
+          '    <title>Registration Form</title>',
+          '</head>',
+          '<body>',
+          '',
+          '    <h1>Student Registration Form</h1>',
+          '',
+          '    <form>',
+          '        <label>Name:</label>',
+          '        <input type="text" name="name">',
+          '        <br><br>',
+          '',
+          '        <label>Email:</label>',
+          '        <input type="email" name="email">',
+          '        <br><br>',
+          '',
+          '        <label>Gender:</label>',
+          '        <input type="radio" name="gender" value="Male"> Male',
+          '        <input type="radio" name="gender" value="Female"> Female',
+          '        <br><br>',
+          '',
+          '        <label>Date of Birth:</label>',
+          '        <input type="date" name="dob">',
+          '        <br><br>',
+          '',
+          '        <input type="submit" value="Submit">',
+          '    </form>',
+          '',
+          '</body>',
+          '</html>'
+        ].join('\n')
+      },
+      {
+        title: "Practical No : 4 — CSS Styling",
+        code: [
+          '<!DOCTYPE html>',
+          '<html>',
+          '<head>',
+          '    <title>CSS Example</title>',
+          '    <style>',
+          '        h1 {',
+          '            color: blue;',
+          '            text-align: center;',
+          '        }',
+          '        table {',
+          '            width: 50%;',
+          '            border-collapse: collapse;',
+          '        }',
+          '        th {',
+          '            background-color: lightgray;',
+          '        }',
+          '        th, td {',
+          '            border: 1px solid black;',
+          '            padding: 10px;',
+          '            text-align: center;',
+          '        }',
+          '    </style>',
+          '</head>',
+          '<body>',
+          '    <h1 style="background-color: yellow;">Student Details</h1>',
+          '    <table>',
+          '        <tr>',
+          '            <th>Name</th>',
+          '            <th>Marks</th>',
+          '        </tr>',
+          '        <tr><td>John</td><td>85</td></tr>',
+          '        <tr><td>Sam</td><td>90</td></tr>',
+          '    </table>',
+          '</body>',
+          '</html>'
+        ].join('\n')
+      },
+      {
+        title: "Practical No : 5 — Bootstrap Responsive Page",
+        code: [
+          '<!DOCTYPE html>',
+          '<html lang="en">',
+          '<head>',
+          '  <meta charset="UTF-8">',
+          '  <meta name="viewport" content="width=device-width, initial-scale=1.0">',
+          '  <title>Responsive Bootstrap Page</title>',
+          '  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">',
+          '</head>',
+          '<body>',
+          '',
+          '  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">',
+          '    <div class="container">',
+          '      <a class="navbar-brand" href="#">MySite</a>',
+          '      <button class="navbar-toggler" type="button"',
+          '        data-bs-toggle="collapse" data-bs-target="#mainNav">',
+          '        <span class="navbar-toggler-icon"></span>',
+          '      </button>',
+          '      <div class="collapse navbar-collapse" id="mainNav">',
+          '        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">',
+          '          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>',
+          '          <li class="nav-item"><a class="nav-link" href="#">About</a></li>',
+          '          <li class="nav-item"><a class="nav-link" href="#">Services</a></li>',
+          '          <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>',
+          '        </ul>',
+          '      </div>',
+          '    </div>',
+          '  </nav>',
+          '',
+          '  <section class="bg-light py-5">',
+          '    <div class="container">',
+          '      <div class="row align-items-center">',
+          '        <div class="col-12 col-md-6">',
+          '          <h1 class="display-5 fw-bold">Build Responsive Layouts Easily</h1>',
+          '          <p class="lead">This page uses Bootstrap Grid.</p>',
+          '          <a href="#" class="btn btn-primary btn-lg">Get Started</a>',
+          '        </div>',
+          '        <div class="col-12 col-md-6 mt-4 mt-md-0">',
+          '          <img src="https://via.placeholder.com/600x400" class="img-fluid rounded" alt="Sample">',
+          '        </div>',
+          '      </div>',
+          '    </div>',
+          '  </section>',
+          '',
+          '  <section class="py-5">',
+          '    <div class="container">',
+          '      <div class="row g-4">',
+          '        <div class="col-12 col-md-4">',
+          '          <div class="card h-100 shadow-sm">',
+          '            <div class="card-body text-center">',
+          '              <h5 class="card-title">Fast</h5>',
+          '              <p class="card-text">Bootstrap utilities.</p>',
+          '              <a href="#" class="btn btn-outline-primary">Learn More</a>',
+          '            </div>',
+          '          </div>',
+          '        </div>',
+          '        <div class="col-12 col-md-4">',
+          '          <div class="card h-100 shadow-sm">',
+          '            <div class="card-body text-center">',
+          '              <h5 class="card-title">Responsive</h5>',
+          '              <p class="card-text">Columns stack on mobile.</p>',
+          '              <a href="#" class="btn btn-outline-primary">Learn More</a>',
+          '            </div>',
+          '          </div>',
+          '        </div>',
+          '        <div class="col-12 col-md-4">',
+          '          <div class="card h-100 shadow-sm">',
+          '            <div class="card-body text-center">',
+          '              <h5 class="card-title">Clean</h5>',
+          '              <p class="card-text">Easy to customize.</p>',
+          '              <a href="#" class="btn btn-outline-primary">Learn More</a>',
+          '            </div>',
+          '          </div>',
+          '        </div>',
+          '      </div>',
+          '    </div>',
+          '  </section>',
+          '',
+          '  <section class="bg-light py-5">',
+          '    <div class="container">',
+          '      <div class="row justify-content-center">',
+          '        <div class="col-12 col-md-8">',
+          '          <div class="card shadow-sm">',
+          '            <div class="card-body">',
+          '              <h2 class="card-title mb-4">Contact Us</h2>',
+          '              <form>',
+          '                <div class="mb-3">',
+          '                  <label for="cname" class="form-label">Name</label>',
+          '                  <input type="text" class="form-control" id="cname">',
+          '                </div>',
+          '                <div class="mb-3">',
+          '                  <label for="cemail" class="form-label">Email</label>',
+          '                  <input type="email" class="form-control" id="cemail">',
+          '                </div>',
+          '                <div class="mb-3">',
+          '                  <label for="cmsg" class="form-label">Message</label>',
+          '                  <textarea class="form-control" id="cmsg" rows="4"></textarea>',
+          '                </div>',
+          '                <button type="submit" class="btn btn-success">Submit</button>',
+          '              </form>',
+          '            </div>',
+          '          </div>',
+          '        </div>',
+          '      </div>',
+          '    </div>',
+          '  </section>',
+          '',
+          '  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"><\/script>',
+          '</body>',
+          '</html>'
+        ].join('\n')
+      },
+      {
+        title: "Practical No : 6 — Form Validation (JS)",
+        code: [
+          '<!DOCTYPE html>',
+          '<html lang="en">',
+          '<head>',
+          '  <meta charset="UTF-8">',
+          '  <title>Form Validation</title>',
+          '  <style>',
+          '    body { font-family: Arial, sans-serif; margin: 40px; }',
+          '    form { max-width: 400px; padding: 20px;',
+          '           border: 1px solid #ccc; border-radius: 8px; }',
+          '    input, button { width: 100%; padding: 10px;',
+          '                    margin-top: 10px; box-sizing: border-box; }',
+          '    .error { color: red; font-size: 14px; margin-top: 5px; }',
+          '  </style>',
+          '</head>',
+          '<body>',
+          '',
+          '  <form id="myForm" onsubmit="return validateForm()">',
+          '    <h2>Contact Form</h2>',
+          '',
+          '    <label for="fname">Name</label>',
+          '    <input type="text" id="fname">',
+          '    <div id="nameError" class="error"></div>',
+          '',
+          '    <label for="femail">Email</label>',
+          '    <input type="email" id="femail">',
+          '    <div id="emailError" class="error"></div>',
+          '',
+          '    <button type="submit">Submit</button>',
+          '  </form>',
+          '',
+          '  <script>',
+          '    function validateForm() {',
+          '      var valid = true;',
+          '      var name  = document.getElementById("fname").value.trim();',
+          '      var email = document.getElementById("femail").value.trim();',
+          '',
+          '      document.getElementById("nameError").textContent  = "";',
+          '      document.getElementById("emailError").textContent = "";',
+          '',
+          '      var emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;',
+          '',
+          '      if (name === "") {',
+          '        document.getElementById("nameError").textContent = "Name cannot be empty.";',
+          '        valid = false;',
+          '      }',
+          '      if (email === "") {',
+          '        document.getElementById("emailError").textContent = "Email cannot be empty.";',
+          '        valid = false;',
+          '      } else if (!emailPattern.test(email)) {',
+          '        document.getElementById("emailError").textContent = "Enter a valid email.";',
+          '        valid = false;',
+          '      }',
+          '      return valid;',
+          '    }',
+          '  <\/script>',
+          '</body>',
+          '</html>'
+        ].join('\n')
+      },
+      {
+        title: "Practical No : 7 — Dynamic DOM Manipulation",
+        code: [
+          '<!DOCTYPE html>',
+          '<html lang="en">',
+          '<head>',
+          '  <meta charset="UTF-8">',
+          '  <title>Dynamic Content with DOM</title>',
+          '  <style>',
+          '    body { font-family: Arial, sans-serif; margin: 40px; background: #f4f4f4; }',
+          '    .box { max-width: 500px; background: white;',
+          '           padding: 20px; border-radius: 10px; }',
+          '    button { padding: 10px 15px; margin-top: 10px; cursor: pointer; }',
+          '    #message { margin-top: 20px; font-size: 18px; color: #2c3e50; }',
+          '  </style>',
+          '</head>',
+          '<body>',
+          '',
+          '  <div class="box">',
+          '    <h2>Dynamic Content Example</h2>',
+          '    <button onclick="showMessage()">Show Message</button>',
+          '    <button onclick="addItem()">Add Item</button>',
+          '    <div id="message"></div>',
+          '    <ul id="list"></ul>',
+          '  </div>',
+          '',
+          '  <script>',
+          '    function showMessage() {',
+          '      document.getElementById("message").textContent =',
+          '        "Hello! Content added dynamically using JavaScript DOM.";',
+          '    }',
+          '    function addItem() {',
+          '      var li = document.createElement("li");',
+          '      li.textContent = "New item added at " + new Date().toLocaleTimeString();',
+          '      document.getElementById("list").appendChild(li);',
+          '    }',
+          '  <\/script>',
+          '</body>',
+          '</html>'
+        ].join('\n')
+      },
+      {
+        title: "Practical No : 8 — Simple Calculator (JS)",
+        code: [
+          '<!DOCTYPE html>',
+          '<html lang="en">',
+          '<head>',
+          '  <meta charset="UTF-8">',
+          '  <title>Simple Calculator</title>',
+          '  <style>',
+          '    body { font-family: Arial, sans-serif; margin: 40px; }',
+          '    input, select, button { padding: 8px; margin: 5px; font-size: 16px; }',
+          '    #result { margin-top: 20px; font-size: 20px; font-weight: bold; }',
+          '  </style>',
+          '</head>',
+          '<body>',
+          '',
+          '  <h2>Simple Calculator</h2>',
+          '',
+          '  <input type="number" id="num1" placeholder="First number">',
+          '  <select id="operator">',
+          '    <option value="+">+</option>',
+          '    <option value="-">-</option>',
+          '    <option value="*">*</option>',
+          '    <option value="/">/</option>',
+          '  </select>',
+          '  <input type="number" id="num2" placeholder="Second number">',
+          '  <button onclick="calculate()">Calculate</button>',
+          '  <div id="result"></div>',
+          '',
+          '  <script>',
+          '    function calculate() {',
+          '      var num1 = parseFloat(document.getElementById("num1").value);',
+          '      var num2 = parseFloat(document.getElementById("num2").value);',
+          '      var op   = document.getElementById("operator").value;',
+          '      var res;',
+          '',
+          '      if (isNaN(num1) || isNaN(num2)) {',
+          '        document.getElementById("result").textContent = "Please enter valid numbers.";',
+          '        return;',
+          '      }',
+          '',
+          '      switch (op) {',
+          '        case "+": res = num1 + num2; break;',
+          '        case "-": res = num1 - num2; break;',
+          '        case "*": res = num1 * num2; break;',
+          '        case "/":',
+          '          res = (num2 === 0) ? "Cannot divide by zero" : num1 / num2;',
+          '          break;',
+          '        default: res = "Invalid operator";',
+          '      }',
+          '      document.getElementById("result").textContent = "Result: " + res;',
+          '    }',
+          '  <\/script>',
+          '</body>',
+          '</html>'
+        ].join('\n')
+      },
+      {
+        title: "Practical No : 9 — PHP Date & Time",
+        code: [
+          '<?php',
+          '  date_default_timezone_set("Asia/Kolkata");',
+          '  echo "Welcome<br>";',
+          '  echo "Current Date and Time: " . date("d-m-Y h:i:s A");',
+          '?>'
+        ].join('\n')
+      },
+      {
+        title: "Practical No : 10 — PHP POST Form",
+        code: [
+          '<!DOCTYPE html>',
+          '<html lang="en">',
+          '<head>',
+          '  <meta charset="UTF-8">',
+          '  <title>PHP POST Form</title>',
+          '</head>',
+          '<body>',
+          '',
+          '  <h2>Simple Form</h2>',
+          '',
+          '  <form method="post" action="<?php echo htmlspecialchars($_SERVER[\'PHP_SELF\']); ?>">',
+          '    Name:  <input type="text"  name="name"><br><br>',
+          '    Email: <input type="email" name="email"><br><br>',
+          '    <input type="submit" name="submit" value="Submit">',
+          '  </form>',
+          '',
+          '  <?php',
+          '    if ($_SERVER["REQUEST_METHOD"] == "POST") {',
+          '        $name  = htmlspecialchars($_POST["name"]);',
+          '        $email = htmlspecialchars($_POST["email"]);',
+          '        echo "<h3>Submitted Data:</h3>";',
+          '        echo "Name: "  . $name  . "<br>";',
+          '        echo "Email: " . $email . "<br>";',
+          '    }',
+          '  ?>',
+          '',
+          '</body>',
+          '</html>'
+        ].join('\n')
+      },
+      {
+        title: "Practical No : 11 — PHP String Manipulation",
+        code: [
+          '<!DOCTYPE html>',
+          '<html lang="en">',
+          '<head>',
+          '  <meta charset="UTF-8">',
+          '  <title>String Manipulation</title>',
+          '</head>',
+          '<body>',
+          '',
+          '  <h2>PHP String Manipulation</h2>',
+          '',
+          '  <form method="post">',
+          '    Enter String: <input type="text" name="text">',
+          '    <input type="submit" value="Submit">',
+          '  </form>',
+          '',
+          '  <?php',
+          '    if ($_SERVER["REQUEST_METHOD"] == "POST") {',
+          '        $text = $_POST["text"];',
+          '        echo "<h3>Results:</h3>";',
+          '        echo "Original String: "           . $text              . "<br>";',
+          '        echo "Reversed String: "           . strrev($text)      . "<br>";',
+          '        echo "Length of String: "          . strlen($text)      . "<br>";',
+          '        echo "Substring (first 5 chars): " . substr($text, 0, 5). "<br>";',
+          '        echo "Uppercase: "                 . strtoupper($text)  . "<br>";',
+          '        echo "Lowercase: "                 . strtolower($text)  . "<br>";',
+          '    }',
+          '  ?>',
+          '',
+          '</body>',
+          '</html>'
+        ].join('\n')
+      },
+      {
+        title: "Practical No : 12 — PHP Arrays",
+        code: [
+          '<?php',
+          '',
+          '// 1. Indexed Array',
+          'echo "<h2>1. Indexed Array</h2>";',
+          '$fruits = array("Apple", "Banana", "Orange", "Mango", "Grapes");',
+          'echo "<ul>";',
+          'foreach ($fruits as $fruit) {',
+          '    echo "<li>$fruit</li>";',
+          '}',
+          'echo "</ul>";',
+          '',
+          '// 2. Associative Array',
+          'echo "<h2>2. Associative Array</h2>";',
+          '$student = array(',
+          '    "name"   => "John Doe",',
+          '    "age"    => 20,',
+          '    "course" => "Computer Science",',
+          '    "grade"  => "A"',
+          ');',
+          'echo "<table border=\'1\' cellpadding=\'5\'>";',
+          'foreach ($student as $key => $value) {',
+          '    echo "<tr><th>$key</th><td>$value</td></tr>";',
+          '}',
+          'echo "</table>";',
+          '',
+          '// 3. Multidimensional Array',
+          'echo "<h2>3. Multidimensional Array</h2>";',
+          '$employees = array(',
+          '    array("name" => "Alice",   "position" => "Manager",   "salary" => 50000),',
+          '    array("name" => "Bob",     "position" => "Developer", "salary" => 40000),',
+          '    array("name" => "Charlie", "position" => "Designer",  "salary" => 35000)',
+          ');',
+          'echo "<table border=\'1\' cellpadding=\'5\'>";',
+          'echo "<tr><th>Name</th><th>Position</th><th>Salary</th></tr>";',
+          'foreach ($employees as $emp) {',
+          '    echo "<tr>";',
+          '    echo "<td>" . $emp["name"]     . "</td>";',
+          '    echo "<td>" . $emp["position"] . "</td>";',
+          '    echo "<td>$" . number_format($emp["salary"], 2) . "</td>";',
+          '    echo "</tr>";',
+          '}',
+          'echo "</table>";',
+          '',
+          '// 4. Array Operations',
+          'echo "<h2>4. Array Operations</h2>";',
+          '$numbers = array(5, 3, 8, 1, 9, 2);',
+          'echo "Count: "   . count($numbers)           . "<br>";',
+          'sort($numbers);',
+          'echo "Sorted: "  . implode(", ", $numbers)   . "<br>";',
+          'echo "Max: "     . max($numbers)             . "<br>";',
+          'echo "Min: "     . min($numbers)             . "<br>";',
+          '',
+          'if (in_array("Apple", $fruits)) {',
+          '    echo "Apple exists in the fruits array.<br>";',
+          '}',
+          '',
+          '$a = array(1, 2, 3);',
+          '$b = array(4, 5, 6);',
+          '$merged = array_merge($a, $b);',
+          'echo "Merged: " . implode(", ", $merged) . "<br>";',
+          '',
+          '?>'
+        ].join('\n')
+      }
+    ];
+
+    // ── Syntax Highlighter ──────────────────────────────────────────────────
+    function escHtml(s) {
+      return s
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function highlight(code) {
+      var s = escHtml(code);
+      var saved = [];
+
+      function stash(html) {
+        saved.push(html);
+        return '\x00' + (saved.length - 1) + '\x00';
+      }
+
+      // Comments first (so strings inside comments aren't re-highlighted)
+      s = s.replace(/(\/\/[^\n]*|\/\*[\s\S]*?\*\/|#[^\n]*)/g, function(m) {
+        return stash('<span class="cm">' + m + '</span>');
+      });
+
+      // Strings
+      s = s.replace(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/g, function(m) {
+        return stash('<span class="st">' + m + '</span>');
+      });
+
+      // PHP tags
+      s = s.replace(/(&lt;\?php|&lt;\?|\?&gt;)/g, function(m) {
+        return stash('<span class="ph">' + m + '</span>');
+      });
+
+      // HTML tags
+      s = s.replace(/(&lt;\/?[a-zA-Z][a-zA-Z0-9-]*)/g, function(m) {
+        return stash('<span class="tg">' + m + '</span>');
+      });
+
+      // Keywords — NEW regex each time (no global flag reuse bug)
+      s = s.replace(
+        /\b(function|var|let|const|if|else|elseif|return|switch|case|break|default|while|for|foreach|class|new|this|typeof|null|true|false|undefined|echo|print|isset|empty|array|list|include|require|date_default_timezone_set|date|strrev|strlen|substr|strtoupper|strtolower|print_r|number_format|array_push|in_array|array_keys|array_merge|implode|sort|count|max|min|parseFloat|parseInt|prompt|alert|document|getElementById|createElement|appendChild|textContent|toLocaleTimeString|isNaN)\b/g,
+        function(m) { return stash('<span class="kw">' + m + '</span>'); }
+      );
+
+      // Numbers
+      s = s.replace(/\b(\d+\.?\d*)\b/g, function(m) {
+        return stash('<span class="nm">' + m + '</span>');
+      });
+
+      // Restore stashed tokens
+      return s.replace(/\x00(\d+)\x00/g, function(_, i) {
+        return saved[parseInt(i, 10)];
+      });
+    }
+
+    // ── Render Cards ────────────────────────────────────────────────────────
+    var grid = document.getElementById('grid');
+
+    programs.forEach(function(p) {
+      var card = document.createElement('div');
+      card.className = 'card';
+
+      var hdr = document.createElement('div');
+      hdr.className = 'card-header';
+
+      var title = document.createElement('div');
+      title.className = 'card-title';
+      title.textContent = p.title;
+
+      var btn = document.createElement('button');
+      btn.className = 'copy-btn';
+      btn.textContent = 'Copy';
+      btn.addEventListener('click', function() {
+        navigator.clipboard.writeText(p.code).then(function() {
+          btn.textContent = 'Copied!';
+          btn.classList.add('copied');
+          setTimeout(function() {
+            btn.textContent = 'Copy';
+            btn.classList.remove('copied');
+          }, 1500);
+        }).catch(function() {
+          // Fallback for older browsers
+          var ta = document.createElement('textarea');
+          ta.value = p.code;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          btn.textContent = 'Copied!';
+          btn.classList.add('copied');
+          setTimeout(function() {
+            btn.textContent = 'Copy';
+            btn.classList.remove('copied');
+          }, 1500);
+        });
+      });
+
+      hdr.appendChild(title);
+      hdr.appendChild(btn);
+
+      var wrap = document.createElement('div');
+      wrap.className = 'code-wrap';
+
+      var pre = document.createElement('pre');
+      pre.innerHTML = highlight(p.code);
+      wrap.appendChild(pre);
+
+      card.appendChild(hdr);
+      card.appendChild(wrap);
+      grid.appendChild(card);
+    });
+
+    // ── Theme Toggle ─────────────────────────────────────────────────────────
+    document.getElementById('themeBtn').addEventListener('click', function() {
+      document.body.classList.toggle('light');
+      this.textContent = document.body.classList.contains('light')
+        ? '🌙 Dark Mode'
+        : '☀ Light Mode';
+    });
+  </script>
+
+</body>
+</html>
